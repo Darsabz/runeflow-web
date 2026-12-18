@@ -1,67 +1,10 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>RuneFlow — Demos</title>
-<meta name="description" content="Watch four short demos of RuneFlow in action." />
-<link rel="icon" href="/assets/logo.png" type="image/png+xml" />
-<style>
-:root{--bg:#0B1118; --panel:#0F1720; --muted:#8aa4b6; --text:#e8eef5; --card:#0e1620; --accent:#63e6be; --accent-2:#6aa3ff; --radius:14px}
-*{box-sizing:border-box} body{margin:0; font-family:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; background: radial-gradient(1200px 800px at 20% -10%, #14202b 0%, #0b1118 55%); color:var(--text)}
-.wrap{max-width:1160px; margin:0 auto; padding:20px}
-header{display:flex; align-items:center; gap:12px; padding:16px 0}
-header img{width:26px; height:26px}
-a{color:inherit; text-decoration:none}
-h1{margin:10px 0 0}
-p.muted{color:var(--muted)}
-.grid{display:grid; grid-template-columns: repeat(2,1fr); gap:16px; margin-top:16px}
-.card{background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:14px; box-shadow:0 12px 40px rgba(0,0,0,.35)}
-video{width:100%; height:auto; display:block; border-radius:10px; background:#0b0f14}
-.cap{margin-top:8px; color:#cfe3ef; font-weight:600}
-@media (max-width: 900px){.grid{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header>
-<a href="./index.html" title="Back to site"><img src="/assets/logo.png" alt="RuneFlow"></a>
-<div style="font-weight:700">RuneFlow — Demos</div>
-<div style="flex:1"></div>
-<a href="./checkout.html" class="btn" style="padding:10px 14px; border-radius:10px; background:linear-gradient(135deg, var(--accent) 0%, #43d3aa 100%); color:#0b1118; font-weight:800">Buy Now</a>
-</header>
-
-
-<h1>Product demos</h1>
-<p class="muted">Four quick videos showing “record once, adapt on the fly” across different workflows.</p>
-
-
-<div class="grid">
-<div class="card">
-<video controls playsinline muted poster="/assets/demo1.png">
-<source src="/assets/demo1.mp4" type="video/mp4">
-</video>
-<div class="cap">Demo 1 — Construction Training Bot</div>
-</div>
-<div class="card">
-<video controls playsinline muted poster="/assets/demo2.png">
-<source src="/assets/demo2.mp4" type="video/mp4">
-</video>
-<div class="cap">Demo 2 — Combat Trainer Potion Clicker Bot</div>
-</div>
-<div class="card">
-<video controls playsinline muted poster="/assets/demo3.png">
-<source src="/assets/demo3.mp4" type="video/mp4">
-</video>
-<div class="cap">Demo 3 — Cooking/Herblore/Fletching Bot</div>
-</div>
-<div class="card">
-<video controls playsinline muted poster="/assets/demo4.png">
-<source src="/assets/demo4.mp4" type="video/mp4">
-</video>
-<div class="cap">Demo 4 — Gaming macro with jitter control</div>
-</div>
-</div>
-</div>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b25"><title>RuneFlow — Interactive product preview</title><meta name="description" content="Explore RuneFlow in a guided, interactive sandbox. Choose a task, direct the work, and see how shared control could feel."><link rel="icon" href="./assets/logo.png"><link rel="stylesheet" href="./demo.css"></head><body>
+<a class="skip" href="#sandbox">Skip to demo</a><header class="site-header"><a class="brand" href="./"><img src="./assets/logo.png" width="29" height="26" alt="">RuneFlow <span>EXPERIENCE LAB</span></a><nav><a href="./">Our approach</a><a class="buy" href="./checkout.html">Buy RuneFlow ↗</a></nav></header>
+<main><section class="intro"><div><p class="eyebrow">YOUR COMPUTER. A NEW WAY TO WORK.</p><h1>See what <em>together</em> feels like.</h1><p>Choose a task. Let the routine move forward. Step in where your judgment matters.</p></div><div class="preview-note"><span class="live-dot"></span><strong>Interactive product preview</strong><p>Fictional sample data and simulated actions. Nothing connects to your apps, controls your computer, or sends messages.</p></div></section>
+<section class="scenario-picker" aria-label="Choose a demo"><button data-scene="revenue" aria-pressed="true"><span class="scenario-icon">▥</span><span><strong>Understand a revenue change</strong><small>Spreadsheet → insight → brief</small></span><span class="scenario-arrow">↗</span></button><button data-scene="research" aria-pressed="false"><span class="scenario-icon">⌕</span><span><strong>Make a better vendor decision</strong><small>Browser → comparison → decision</small></span><span class="scenario-arrow">↗</span></button><button data-scene="onboarding" aria-pressed="false"><span class="scenario-icon">◇</span><span><strong>Prepare a client handoff</strong><small>CRM → checklist → draft</small></span><span class="scenario-arrow">↗</span></button></section>
+<section id="sandbox" class="sandbox" aria-label="Interactive RuneFlow sandbox"><div class="sandbox-toolbar"><div class="project-heading"><span class="workspace-symbol">◉</span><div><strong id="project-name"></strong><span id="project-goal"></span></div></div><div class="settings"><div class="mode-group" role="group" aria-label="Your involvement"><button data-mode="together" aria-pressed="true">Together</button><button data-mode="delegate" aria-pressed="false">Delegate</button><button data-mode="practice" aria-pressed="false">Practice</button></div><label>Coaching<select id="coaching"><option value="concise">Concise</option><option value="guided">Guided</option><option value="off">Off</option></select></label></div></div>
+<div class="sandbox-body"><div class="desktop"><div class="desktop-bar"><span>RuneFlow Desktop</span><span class="sample-pill">SAMPLE ENVIRONMENT</span><span aria-hidden="true">◌ &nbsp; ▰</span></div><div class="app-window"><div class="window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="app-title"></span><span class="window-status" id="window-status">Preview</span></div><div id="app-tabs" class="app-tabs"></div><div id="app-content" class="app-content"></div><div id="demo-cursor" class="demo-cursor" aria-hidden="true"><svg width="23" height="28" viewBox="0 0 23 28"><path d="M2 2v22l6-6 5 8 4-2-5-8h9Z" fill="#173c32" stroke="#9af7ce" stroke-width="2"/></svg><span>RuneFlow</span></div></div><div class="desktop-dock" aria-label="Simulated applications"><span id="dock-sheet">▥<small>Sheets</small></span><span id="dock-browser">◎<small>Browser</small></span><span id="dock-crm">◇<small>CRM</small></span><span id="dock-doc">▤<small>Documents</small></span></div></div>
+<aside class="assistant-panel"><div class="assistant-header"><span class="rune-orb">◉</span><div><strong>RuneFlow</strong><small id="agent-state">Ready when you are</small></div><span class="demo-badge">DEMO</span></div><div class="step-heading"><span id="step-number" class="eyebrow"></span><h2 id="step-title"></h2><p id="step-copy"></p></div><div id="coaching-card" class="coaching-card"></div><div id="decision" class="decision" hidden></div><div id="feedback" class="feedback" role="status" hidden></div><div id="result-card" class="result-card" hidden></div><div class="execution-log"><span class="small-label">WHAT HAPPENED</span><ol id="event-list"></ol></div></aside></div>
+<div class="sandbox-controls"><div><button id="play" class="primary">▶ Play walkthrough</button><button id="next" class="secondary">Next step →</button><button id="reset" class="reset" aria-label="Restart this demo">↺ Restart</button></div><div class="progress"><span id="progress-label"></span><div class="progress-track"><i id="progress-fill"></i></div></div></div><p id="mode-explanation" class="mode-explanation"></p></section>
+<section class="takeaway"><div><p class="eyebrow">BETTER OUTPUT. MORE CAPABILITY.</p><h2>The work moves.<br>You stay involved.</h2></div><article><span>01 / DIRECTION</span><h3>You choose the outcome.</h3><p>A clear task, useful context, and the level of involvement that works for you.</p></article><article><span>02 / JUDGMENT</span><h3>Keep the meaningful decisions.</h3><p>Explore evidence and trade-offs instead of approving an answer you don’t understand.</p></article><article><span>03 / OWNERSHIP</span><h3>Decide what happens next.</h3><p>Review the result, adjust the direction, or take control whenever you need to.</p></article></section>
+<section class="purchase"><div><h2>Make room for what matters.</h2><p>Explore the current RuneFlow desktop edition.</p><small>This sandbox previews an experience in development. Checkout is for the current desktop edition; it does not grant access to this new workspace.</small></div><a class="buy" href="./checkout.html">View pricing & subscribe ↗</a></section></main><footer><a class="brand" href="./">RuneFlow</a><span>Do more. Grow as you go.</span><a href="mailto:founder@runeflow.ai">Talk to us</a></footer><script type="module" src="./demo.js"></script></body></html>
