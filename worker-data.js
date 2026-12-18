@@ -47,7 +47,7 @@ export function planFor(id, s) {
     const costs = s.budget ? [['Cover',20],['Mastering',60],['Distribution',20]] : [['Cover',60],['Mastering',90],['Distribution',30]];
     return { costs, total: costs.reduce((n, [,v])=>n+v,0), budget: s.budget?100:200, summary: s.coach?'You mix. Your worker prepares the session.':'Your worker prepares a mix review checklist.',
       tasks: ['Organize the track versions', 'Prepare two cover directions', 'Build a release checklist', s.coach?'Set up a guided mixing session':'Prepare a mix review checklist'],
-      output: `${s.name} — ${s.choice==='quiet'?'Quiet hours':'Electric sky'}\n${s.coach?'Your next session: compare the kick and bass at the same playback level. Make your own call before checking the guide.':'Your next session: review the rough mix and note the three changes you want.'}\nSample budget: $${costs.reduce((n,[,v])=>n+v,0)} / $${s.budget?100:200}.\nThursday 19:00: mix session. Release materials are drafts. Nothing is published.` };
+      output: `${s.name} — mastering handoff\nLatest mix: afterlight_v07.wav · 24-bit WAV / 44.1 kHz / stereo\nReference: reference_track.wav\nWritten brief: ${s.name}_mastering_brief.md\nEarlier versions are preserved separately.\nSample budget: $${costs.reduce((n,[,v])=>n+v,0)} / $${s.budget?100:200}.\n${s.coach?'Ask the engineer for brief notes so you can learn from the process.':'Review the rough mix before approving the handoff.'}\nReview the files, written brief and recipient. The sample email remains unsent.` };
   }
   if (id === 'week') {
     const schedule=weekPlan(s);
