@@ -1,24 +1,97 @@
-// Presentation-only fictional scenarios. No production engine or model connection.
-export const scenes={
- revenue:{name:'Revenue, understood',goal:'Explain the change. Know what to investigate next.',apps:['Revenue.xlsx','Monthly brief'],steps:[
-  {title:'Start with a question worth asking.',copy:'Revenue fell, but average spend rose. What changed? Walk through a fictional monthly review.',app:'sheet',view:'sheet',coach:'The goal is to explain the change, not just repeat the headline number.',log:'Opened the sample revenue workbook.'},
-  {title:'Let the routine preparation happen.',copy:'RuneFlow checks the sample rows and compares the two periods. The relevant evidence is brought into focus.',app:'sheet',view:'sheet',focus:'metrics',coach:'Count distinct customers before calculating revenue per customer. Multiple rows may belong to the same customer.',log:'Compared revenue, customer count, and average value.'},
-  {title:'Look past the headline.',copy:'Revenue moved from $140,000 to $120,000. Customers fell from 200 to 120; revenue per customer rose from $700 to $1,000.',app:'sheet',view:'chart',coach:'In this volume-first example, the customer-count effect is −$56,000 and the value effect is +$36,000. The two effects explain the −$20,000 change.',hint:'Compare the absolute size of the customer-count effect with the value effect. A positive change can offset only part of a negative change.',question:'Which effect has the larger magnitude?',options:[['volume','Fewer customers','The decline in customer count outweighed higher spend.'],['value','Higher spend per customer','The increase in average spend was the larger effect.']],answer:'volume',explanation:'Exactly. −$56,000 from customer count outweighs +$36,000 from higher value. This describes the change; it doesn’t prove what caused it.',wrong:'Average spend increased, but its +$36,000 effect is smaller than the −$56,000 customer-count effect. Try the other explanation.',log:'Brought the competing effects into view.'},
-  {title:'Turn evidence into a useful next step.',copy:'The small-business segment declined by $36,000 while enterprise revenue grew by $16,000. The brief proposes investigating that segment before changing the sales plan.',app:'doc',view:'report',coach:'Separate a supported observation from a hypothesis. Customer interviews or churn data would help explain why the segment changed.',log:'Prepared a sample brief with evidence and a next question.'},
-  {title:'The final decision stays yours.',copy:'Review the sample brief. In this demo, approval only marks the fictional draft as ready. It sends nothing and creates no real file.',app:'doc',view:'report',approval:true,coach:'Would you be comfortable explaining the evidence behind this recommendation to someone else?',log:'Paused for your review before marking the draft ready.'},
-  {title:'Useful output. A clearer understanding.',copy:'You have a sample decision brief and a method you can apply to the next revenue question.',app:'doc',view:'report',done:true,coach:'A single walkthrough does not measure learning. The next test is whether you can apply the method to unfamiliar data.',log:'Marked the sample brief ready after review.',result:'Revenue review complete',outcome:'Sample brief prepared · customer-count effect identified · follow-up investigation proposed',skill:'Distinguishing customer volume from value'}]},
- research:{name:'A decision you can defend',goal:'Choose a sample vendor against a real constraint.',apps:['Vendor comparison','Decision note'],steps:[
-  {title:'Start with the constraints.',copy:'A fictional team needs EU data hosting and a budget below $15,000 per year. Compare two fictional vendors.',app:'browser',view:'vendors',coach:'A lower price is useful only if the option also meets the requirements.',log:'Opened two fictional vendor summaries.'},
-  {title:'Bring the evidence together.',copy:'RuneFlow organizes the sample information into a consistent comparison: price, hosting region, and support.',app:'browser',view:'vendors',focus:'compare',coach:'Use the same criteria for every option. Mark unknowns instead of filling them with assumptions.',log:'Organized the fictional pricing and hosting details.'},
-  {title:'The cheapest option has a trade-off.',copy:'Aster costs $12,000 per year and offers EU hosting. Harbor costs $9,600 per year but offers US hosting only in this fictional example.',app:'browser',view:'comparison',coach:'A mandatory constraint is a filter, not a preference. Cost comes after eligibility.',hint:'The required hosting region is EU. Both vendors are under budget, but only one meets that requirement.',question:'Which option fits the stated requirements?',options:[['aster','Aster · $12,000 / year','EU hosting; within the $15,000 budget.'],['harbor','Harbor · $9,600 / year','Lower price; US hosting only.']],answer:'aster',explanation:'Aster fits both constraints. Harbor is cheaper but fails the stated hosting requirement. The demo is not a real vendor recommendation.',wrong:'Harbor meets the budget but not the required hosting region. A mandatory requirement should rule it out here.',log:'Flagged a conflict between lower price and required hosting.'},
-  {title:'Leave a decision trail.',copy:'The sample note captures the preferred option, the reason, and what still needs validation before any purchase.',app:'doc',view:'report',coach:'A decision note should explain why an alternative was rejected and what remains unverified.',log:'Drafted a sample decision note and validation checklist.'},
-  {title:'Review before moving forward.',copy:'Check the fictional recommendation. Approving this preview marks only the sample note as ready; it does not contact a vendor or make a purchase.',app:'doc',view:'report',approval:true,coach:'Real buying decisions require checking current quotes, contractual terms, and technical claims.',log:'Paused for your review of the sample decision note.'},
-  {title:'A better decision, made visible.',copy:'The fictional comparison is complete. You can explain the selected option and the constraint that shaped it.',app:'doc',view:'report',done:true,coach:'Use the same approach for a new decision: define constraints, compare evidence, and document unknowns.',log:'Marked the fictional decision note ready.',result:'Vendor comparison complete',outcome:'Two fictional options compared · mandatory constraint checked · sample note prepared',skill:'Separating requirements from preferences'}]},
- onboarding:{name:'A thoughtful client handoff',goal:'Prepare the next step without inventing missing details.',apps:['Client workspace','Handoff draft'],steps:[
-  {title:'Make the handoff feel human.',copy:'Prepare a kickoff handoff for the fictional Northstar team. The contact, scope, and target week are present; the meeting time is missing.',app:'crm',view:'client',coach:'Reliable automation carries uncertainty forward rather than making it disappear.',log:'Opened the fictional Northstar account.'},
-  {title:'Gather what is already known.',copy:'RuneFlow organizes the sample account details and flags the one missing decision before drafting the handoff.',app:'crm',view:'client',focus:'missing',coach:'Known: project scope, owner, and target week. Unknown: a mutually agreed kickoff time.',log:'Prepared a sample checklist and flagged the missing time.'},
-  {title:'Some friction is worth keeping.',copy:'The client has not confirmed a kickoff time. The draft should make the next step easy without pretending a meeting is scheduled.',app:'crm',view:'checklist',coach:'A reversible draft is different from an external commitment. Keep unconfirmed details explicit.',hint:'There is no confirmed meeting time in the sample record. The next step should ask for availability.',question:'How should the handoff handle the missing time?',options:[['ask','Ask for availability','Keep the kickoff time unconfirmed in the draft.'],['invent','Choose Tuesday at 10 AM','Treat a convenient time as already agreed.']],answer:'ask',explanation:'Right. The draft asks for availability and labels the time as unconfirmed. No invented commitment is introduced.',wrong:'The sample account contains no agreement for Tuesday. Ask for availability instead of presenting an invented commitment.',log:'Stopped at the missing client decision.'},
-  {title:'Prepare something worth sending.',copy:'The sample handoff summarizes the scope, identifies the owner, and asks for availability during the target week.',app:'doc',view:'report',coach:'A useful handoff tells the recipient what is settled, what is open, and what they need to do.',log:'Prepared a fictional handoff draft with the open question.'},
-  {title:'Your review is the handoff point.',copy:'Read the fictional message. Approval marks the sample draft ready inside this preview. Nothing is emailed or scheduled.',app:'doc',view:'report',approval:true,coach:'Review the recipient, promises, and open questions before any real external message is sent.',log:'Paused for your review of the sample message.'},
-  {title:'Prepared with care. Still in your control.',copy:'The sample handoff is ready, and the missing detail remains visible for the client to resolve.',app:'doc',view:'report',done:true,coach:'Good judgment includes recognizing when you do not have enough information to act.',log:'Marked the fictional handoff draft ready.',result:'Client handoff prepared',outcome:'Sample account reviewed · missing detail surfaced · fictional draft prepared',skill:'Handling uncertainty without inventing commitments'}]}
+// Fictional presentation data only. No app integrations, model calls, or desktop engine.
+export const scenarios = {
+ trip: {
+  label: 'The group chat trip', icon: '✳', quote: '“Can someone just plan it?”', subtitle: 'From 47 messages to a weekend that works.',
+  prompt: 'Get this trip out of the group chat. Four friends, one weekend, nobody wants to be the planner.',
+  context: 'Group chat · saved stays · shared calendar', outcome: 'A weekend everyone can say yes to.',
+  apps: [['chat','Messages','◌'],['stays','Stays','⌂'],['budget','Budget','▦'],['calendar','Calendar','▤'],['plan','Weekend plan','✳']],
+  steps: [
+   ['chat','Finding what everyone actually wants','Reading the sample chat: four people, Friday after work, a coast weekend, and a $400 budget each.'],
+   ['stays','Opening the places you saved','Comparing three fictional stays. The cheapest room is not always the cheapest weekend.'],
+   ['budget','Doing the boring math','Splitting the stay four ways and including transport, food, and activities.'],
+   ['calendar','Making the timing work','Keeping Friday’s workday clear and fitting the weekend around your preferences.'],
+   ['plan','The group chat finally has a plan','A budget, an itinerary, and a message ready for your review. Nothing has been booked or sent.']
+  ],
+  changes: [['budget','Keep it under $280 each'],['late','Nothing before 10'],['adventure','More adventure, less sitting']],
+  why: 'The total matters more than the nightly price. Changing the budget updates the stay, activities, itinerary, and group message together.',
+  artifacts: [['plan','Weekend plan'],['budget','Split budget'],['calendar','Shared itinerary']],
+  defaultApp: 'chat'
+ },
+ launch: {
+  label: 'The midnight idea', icon: '✦', quote: '“I keep saying I’ll start.”', subtitle: 'From a messy note to your first launch.',
+  prompt: 'I make posters after class. Turn these designs and my messy notes into a first drop I can actually show people.',
+  context: 'Notes · design folder · site preview · social draft', outcome: 'Your idea, out of your head.',
+  apps: [['notes','Notes','▧'],['files','Designs','▣'],['site','Your first site','◈'],['social','Launch post','◎'],['launchkit','Launch kit','✦']],
+  steps: [
+   ['notes','Starting with your idea, not a blank page','Picking out the audience, the three poster designs, and what a small first launch needs.'],
+   ['files','Bringing your work together','Organizing the three sample designs into a coherent first collection.'],
+   ['site','Giving the idea somewhere to live','Assembling an interactive sample storefront. Change the name or art direction and see the page update.'],
+   ['social','Making something you would actually post','Preparing a matching launch post and a simple first-customer plan.'],
+   ['launchkit','You have something to show people','A site preview, a social draft, and a short launch checklist. No site or post has been published.']
+  ],
+  changes: [['bold','Make it louder'],['quiet','Make it more minimal'],['campus','Start with people on campus']],
+  why: 'A small first collection is easier to explain and test. The name, visual direction, storefront, and social draft stay consistent when you change your mind.',
+  artifacts: [['site','Site preview'],['social','Launch post'],['launchkit','First-customer plan']],
+  defaultApp: 'notes'
+ },
+ week: {
+  label: 'The impossible week', icon: '◷', quote: '“How am I doing all of this?”', subtitle: 'Classes. A job. Deadlines. Still a life.',
+  prompt: 'My deadlines are in three places. I work two shifts. Build a week I can actually follow, and leave room to be a person.',
+  context: 'Course portal · syllabi · work shifts · calendar', outcome: 'A week with room to breathe.',
+  apps: [['portal','Course portal','▤'],['shifts','Work & life','◷'],['week','Your week','▦'],['today','Today','☀'],['weekplan','Your plan','✓']],
+  steps: [
+   ['portal','Finding the things that cannot slip','Pulling four study tasks and their deadlines from fictional course materials.'],
+   ['shifts','Remembering you have a life','Keeping your classes, work shifts, and Thursday dinner in place.'],
+   ['week','Giving the work a place to happen','Fitting six hours of study around fixed commitments, before each deadline.'],
+   ['today','Making the next step obvious','Breaking the design project into a useful first session instead of another vague to-do.'],
+   ['weekplan','A plan that bends when life happens','Change a shift, protect your evenings, or miss a session. The sample calendar rebuilds around it.']
+  ],
+  changes: [['evenings','Keep study before 5'],['shift','I picked up a Wednesday shift'],['missed','I missed Tuesday']],
+  why: 'Deadlines are constraints, not a schedule. This demo places specific study blocks around fixed commitments and moves them when your availability changes.',
+  artifacts: [['week','Working calendar'],['today','First study session'],['weekplan','Deadline checklist']],
+  defaultApp: 'portal'
+ }
 };
+export function initialState(id) {
+ return id==='trip'?{budget:400,late:false,adventure:false}:id==='launch'?{name:'NIGHT SCHOOL',style:'electric',campus:false,print:'orbit'}:{evenings:false,shift:false,missed:false};
+}
+export function tripPlan(s){
+ const stay=s.budget<342?'studio':'house';
+ const lodging=stay==='studio'?120:180, transport=48, food=stay==='studio'?66:78;
+ const available=s.budget-lodging-transport-food;
+ const activity=s.adventure?(available>=64?64:0):(available>=36?36:0);
+ const activityName=s.adventure?(activity?'Kayak the cove':'Coastal trail & lookout'):(activity?'Beach picnic & bike hire':'Beach picnic & a long walk');
+ const total=lodging+transport+food+activity;
+ return {stay,name:stay==='studio'?'The little harbor apartment':'The house by the dunes',lodging,transport,food,activity,activityName,total,group:total*4,headroom:s.budget-total,start:s.late?'10:30':'09:00',
+  days:[['FRIDAY','18:30','Meet after work. One car, one playlist.'],['FRIDAY','20:00','Check in. Easy dinner together.'],['SATURDAY',s.late?'10:30':'09:00',s.late?'Slow coffee. Nobody sets an alarm.':'Coffee, breakfast, and a fresh start.'],['SATURDAY',s.late?'12:00':'10:30',activityName+'.'],['SATURDAY','18:30','Sunset, snacks, and zero reservations.'],['SUNDAY',s.late?'10:30':'09:30','Breakfast, pack up, head home by 15:00.']]};
+}
+export function launchPlan(s){
+ const name=(s.name.trim()||'NIGHT SCHOOL').slice(0,28);
+ const palettes={electric:{accent:'#d6ff60',back:'#27205b',headline:'Your walls called.\nThey want a personality.',tag:'Art for the after hours.'},bold:{accent:'#ff724f',back:'#f3ff54',headline:'Small room.\nBig main-character energy.',tag:'Not another blank wall.'},quiet:{accent:'#c8d3c1',back:'#f3f1eb',headline:'A little space.\nA little more you.',tag:'Make room for good things.'}};
+ return {name,...palettes[s.style],audience:s.campus?'For the room you make your own.':'For people who refuse boring walls.',channel:s.campus?'Campus friends & creative societies':'Your creative circle & social feed',caption:`Meet ${name}. Three poster designs. One first drop. ${s.campus?'Made for dorm rooms, shared apartments, and people making a space their own.':'Made after hours, for spaces that deserve some personality.'} Which one would you put on your wall?`,next:s.campus?'Show the collection to a campus creative society. Ask which print they would actually hang.':'Show three people the collection. Ask which print they would actually hang.'};
+}
+export const days=['Mon','Tue','Wed','Thu','Fri'];
+export const tasks=[
+ {id:'design',name:'Design project · first draft',course:'Design',duration:120,day:0,start:14*60,dueDay:2,due:17*60},
+ {id:'reading',name:'Psychology · reading notes',course:'Psychology',duration:60,day:1,start:11*60,dueDay:4,due:12*60},
+ {id:'stats',name:'Statistics · problem set',course:'Statistics',duration:90,day:2,start:18*60,dueDay:3,due:12*60},
+ {id:'polish',name:'Design project · final pass',course:'Design',duration:90,day:2,start:14*60,dueDay:4,due:12*60}
+];
+export function weekPlan(s){
+ const fixed=[{day:0,start:600,end:660,name:'Psychology',kind:'class'},{day:2,start:600,end:660,name:'Psychology',kind:'class'},...[1,3].flatMap(day=>[{day,start:540,end:600,name:'Design seminar',kind:'class'},{day,start:780,end:840,name:'Statistics',kind:'class'}]),{day:1,start:960,end:1200,name:'Café shift',kind:'work'},{day:4,start:900,end:1140,name:'Café shift',kind:'work'},{day:3,start:1080,end:1200,name:'Dinner with friends',kind:'life'}];
+ if(s.shift)fixed.push({day:2,start:780,end:1020,name:'Extra café shift',kind:'work'});
+ const study=[];const unscheduled=[];
+ for(const t of tasks){
+  const earliest=s.missed?2:0;
+  // A missed Tuesday changes only unfinished work: Monday's draft remains in place.
+  const minDay=s.missed&&t.id!=='design'?earliest:0;
+  const fits=(day,start)=>day>=minDay&&start>=540&&start+t.duration<=(s.evenings?1020:1260)&&(day<t.dueDay||day===t.dueDay&&start+t.duration<=t.due)&&![...fixed,...study].some(b=>b.day===day&&start<b.end&&start+t.duration>b.start);
+  const candidates=[[t.day,t.start]];
+  const order=[t.day,...[0,1,2,3,4].filter(d=>d!==t.day&&d>=t.day),...[0,1,2,3,4].filter(d=>d<t.day)];
+  for(const d of order)for(let start=600;start<=1200;start+=30)candidates.push([d,start]);
+  const slot=candidates.find(([d,start])=>fits(d,start));
+  if(slot)study.push({...t,day:slot[0],start:slot[1],end:slot[1]+t.duration,kind:'study',moved:slot[0]!==t.day||slot[1]!==t.start});else unscheduled.push(t);
+ }
+ return {fixed,study,unscheduled,blocks:[...fixed,...study].sort((a,b)=>a.day-b.day||a.start-b.start),minutes:study.reduce((n,b)=>n+b.duration,0),moved:study.filter(b=>b.moved).length};
+}
+export function clock(n){return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;}
