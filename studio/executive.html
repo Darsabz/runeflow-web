@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10151c">
+  <meta name="description" content="Direct your digital workforce from a shared map of business priorities, evidence, and decisions.">
+  <title>RuneFlow Digital Workers | Executive Workspace</title>
+  <link rel="stylesheet" href="command-shell.css">
+  <link rel="stylesheet" href="command-map.css">
+  <link rel="stylesheet" href="command-worklist.css">
+  <link rel="stylesheet" href="command-brief.css">
+  <link rel="stylesheet" href="command-direct.css">
+  <link rel="stylesheet" href="command-context.css">
+  <script defer src="command-data.js"></script>
+  <script defer src="command-state.js"></script>
+  <script defer src="workspace-work.js"></script>
+  <script defer src="command-map.js"></script>
+  <script defer src="command-brief.js"></script>
+  <script defer src="command-direct.js"></script>
+  <script defer src="command-context.js"></script>
+  <script defer src="command-worklist.js"></script>
+  <script defer src="command-shell.js"></script>
+  <link rel="stylesheet" href="unified-shell.css">
+  <script defer src="unified-shell.js"></script>
+  <link rel="icon" href="assets/runeflow.svg">
+  <link rel="stylesheet" href="runeflow.css">
+  <script defer src="runtime-config.js"></script>
+<meta name="robots" content="noindex,follow"><script defer src="preview-bridge.js"></script></head>
+<body class="unified-app uw-priorities">
+  <a href="#task-host" class="skip-link">Skip to tasks</a>
+  <header class="cw-bar" id="command-bar"></header>
+  <div id="menu-host"></div>
+  <aside id="workspace-nav" aria-label="Workspace navigation"></aside>
+  <main id="command-workspace">
+    <header class="cw-page-heading">
+      <div><span class="uw-priority-eyebrow">STRATEGY / SHARED DIRECTION</span><h1>Business priorities.</h1><p>Your decisions, the supporting evidence, and the teams carrying them forward.</p></div>
+      <span id="workspace-date"></span>
+    </header>
+    <div id="map-column" tabindex="-1">
+      <div id="pick-bar"></div><div id="map-host"></div>
+    </div>
+    <div id="task-host" tabindex="-1"></div>
+    <div class="cw-detail-layout" id="work-details">
+      <div class="cw-detail-nav"><h2 id="detail-label">Decision brief</h2><button type="button" data-act="jump-section" data-id="map-column">Back to map</button></div>
+      <section id="priority-panel" tabindex="-1" aria-label="Priority in focus"></section>
+      <aside id="team-host" aria-label="Workers for this priority"></aside>
+    </div>
+  </main>
+  <div id="sheet-host"></div>
+  <div id="cw-status" role="status" aria-live="polite"></div>
+  <noscript>Enable JavaScript to open the executive workspace.</noscript>
+  <div id="uw-menu-host"></div>
+  <button id="uw-nav-scrim" data-unified="close-navigation" aria-label="Close workspace navigation" tabindex="-1"></button>
+</body>
+</html>
