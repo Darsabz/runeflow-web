@@ -27,7 +27,7 @@
   dialog.querySelector('.contact-done').addEventListener('click', close);
   dialog.addEventListener('click', event => { if(event.target === dialog) { const r=dialog.getBoundingClientRect(); if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom) close(); } });
   dialog.addEventListener('close', () => document.documentElement.classList.remove('contact-open'));
-  document.querySelectorAll('a[href^="mailto:founder@runeflow.ai"]').forEach(link => {
+  document.querySelectorAll('a[data-contact-open]').forEach(link => {
     if(dialog.contains(link)) return;
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', event => {
@@ -36,6 +36,9 @@
       dialog.showModal(); document.documentElement.classList.add('contact-open');
     });
   });
+  if(location.hash === '#contact') {
+    dialog.showModal(); document.documentElement.classList.add('contact-open');
+  }
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if(busy || !form.reportValidity()) return;
@@ -43,15 +46,30 @@
     for(const key of ['name','email','company','message']) data[key]=data[key].trim();
     if(!data.name || !data.message) { status.textContent='Please enter your name and a message.'; return; }
     if(data._honey) return;
-    busy=true; send.disabled=true; send.textContent='Sending…'; status.textContent=''; form.setAttribute('aria-busy','true');
-    const controller=new AbortController(); const timer=setTimeout(()=>controller.abort(),20000);
-    try {
-      const response=await fetch('https://formsubmit.co/ajax/founder@runeflow.ai', {method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({...data,_subject:'RuneFlow — new website inquiry',_template:'table',_url:'https://runeflow.ai/',source:location.origin+location.pathname}),signal:controller.signal});
-      const result=await response.json();
-      if(!response.ok || !(result.success===true || result.success==='true')) throw new Error('Submission failed');
-      form.hidden=true; dialog.querySelector('.contact-success').hidden=false; dialog.querySelector('.contact-done').focus();
-    } catch(error) {
-      status.textContent='We couldn’t confirm your submission. Your message is still here. Please try again or email founder@runeflow.ai directly.';
-    } finally { clearTimeout(timer); busy=false; send.disabled=false; send.innerHTML='Send message <span aria-hidden="true">↗</span>'; form.removeAttribute('aria-busy'); }
+    busy=true; send.disabled=true; send.textContent='Sending…'; status.textContent=''; delete status.dataset.state; form.setAttribute('aria-busy','true');
+    const outcome = await RuneFlowContactDelivery.submitInquiry({
+      ...data, _subject:'RuneFlow — new website inquiry', _template:'table',
+      _url:'https://runeflow.ai/', source:location.origin+location.pathname
+    }, {onSlow:() => {
+      status.dataset.state='pending';
+      status.textContent='Confirmation is taking a little longer. Please keep this open; there’s no need to send again.';
+    }});
+    busy=false; send.disabled=false; send.textContent='Send message'; form.removeAttribute('aria-busy');
+    // A rendering/focus error must never turn an accepted request into a delivery error.
+    if(outcome.state === 'confirmed') {
+      status.textContent=''; delete status.dataset.state;
+      form.hidden=true; dialog.querySelector('.contact-success').hidden=false;
+      if(dialog.open) dialog.querySelector('.contact-done').focus();
+      return;
+    }
+    status.dataset.state=outcome.state;
+    if(outcome.state === 'rejected') {
+      status.textContent=outcome.reason === 'rate-limit'
+        ? 'The email service is receiving too many requests. Please wait a few minutes or email us directly below.'
+        : 'The email service did not accept this submission. Your message is still here. Please email us directly below.';
+    } else {
+      status.textContent='Confirmation is delayed. Your message may already be on its way, so please avoid sending it again right away. Your text is saved in this form; you can also email us directly below.';
+      send.textContent='Send again';
+    }
   });
 })();
