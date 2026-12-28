@@ -13,7 +13,7 @@
       <div class="contact-honey" aria-hidden="true"><label>Leave this empty<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
       <p class="contact-privacy">Your details are sent securely via FormSubmit so the RuneFlow team can reply. Please don’t include confidential information.</p>
       <p class="contact-status" role="status" aria-live="polite"></p>
-      <button class="button primary contact-send" type="submit">Send message <span aria-hidden="true">↗</span></button>
+      <button class="button primary contact-send" type="submit">Send message</button>
       <a class="contact-direct" href="mailto:founder@runeflow.ai">Or email founder@runeflow.ai</a>
     </form>
     <div class="contact-success" hidden><div class="contact-check" aria-hidden="true">✓</div><h3>Thanks for reaching out.</h3><p>Your inquiry has been submitted to RuneFlow. We’ll reply to the email you provided.</p><button type="button" class="button primary contact-done">Back to exploring</button></div>`;

@@ -3,7 +3,7 @@
 // A bounded spatial representation: company marks are aggregates; team marks are
 // representative workers. Even the largest simulation draws only 216 seats.
 const EM_COLORS = ['#78b8ff','#61dec9','#bc9bff','#e7c68a','#77d1f3','#8c9dff'];
-const EM_LAYER_NAMES = {work:'Work in motion',agents:'Specialist agents',models:'Model activity',tools:'Connected systems'};
+const EM_LAYER_NAMES = {work:'Current activity',agents:'Specialist agents',models:'Model activity',tools:'Connected systems'};
 const EM_STATES = {working:'Working',available:'Available',blocked:'Blocked',needs:'Policy hold',done:'Complete'};
 function emEscape(value) {return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function emNumber(value) {return Number(value||0).toLocaleString('en-US');}
@@ -75,7 +75,7 @@ function emConnectedStrip(snapshot) {
 function emCompany(snapshot,view) {
   const layer=view.layer||'work';
   return `<div class="em-company-canvas" data-map-scope="company" data-map-layer="${emEscape(layer)}">
-    ${emCircuit()}<div class="em-map-caption"><span>GLOBAL WORKFORCE</span><span>${EM_LAYER_NAMES[layer]||EM_LAYER_NAMES.work}</span></div>
+    ${emCircuit()}<div class="em-map-caption"><span>WORKFORCE NETWORK</span><span>${EM_LAYER_NAMES[layer]||EM_LAYER_NAMES.work}</span></div>
     <div class="em-map-orientation">${emGlyph('eye',14)} TOP-DOWN</div>
     <div class="em-department-grid">${snapshot.teams.map((team,i)=>emDepartmentCard(team,i,layer,snapshot)).join('')}</div>
     ${emCore(snapshot)}<div class="em-scale-caption">Each workstation represents a group of digital workers. Select a division to look inside.</div>
