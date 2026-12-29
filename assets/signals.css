@@ -88,6 +88,8 @@ body.unified-app { --rf-accent: var(--rf-mint); --rf-accent-soft: #23362f; --rf-
 .unified-app .rf-runtime-status strong { color: var(--rf-error); }
 .unified-app .ee-sim-state { color: var(--rf-good)!important; }
 .unified-app .ee-sim-state > i { background: var(--rf-good); box-shadow: 0 0 0 3px #70dfa214; }
+.unified-app.es-paused .ee-sim-state { color: var(--rf-warn)!important; }
+.unified-app.es-paused .ee-sim-state > i { background: var(--rf-warn); box-shadow: none; animation: none; }
 .unified-app .em-connected-dot { width: 5px; height: 5px; background: var(--rf-good); box-shadow: 0 0 0 3px #70dfa210; }
 .unified-app .em-department { --department-color: var(--rf-info)!important; }
 .unified-app .em-department-infrastructure { --department-color: var(--rf-mint)!important; }
